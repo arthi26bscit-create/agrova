@@ -318,5 +318,39 @@ class AgrovaData {
       explanation:
           'Pongal celebrates abundance and gratitude to the Sun God, cattle, and farmers in Tamil Nadu.',
     ),
+    QuizQuestion(
+      id: 'q6',
+      question: 'Why do farmers plough the land before sowing seeds?',
+      options: [
+        'To make the soil harder',
+        'To loosen the soil so air, water, and roots move deep',
+        'To remove all earthworms',
+        'To dry out the field completely',
+      ],
+      correctIndex: 1,
+      explanation:
+          'Traditional wooden ploughing gently loosens soil so roots can breathe and rainwater soaks in easily.',
+    ),
+    QuizQuestion(
+      id: 'q7',
+      question: 'Which day of Pongal is dedicated to honoring cows and bulls that help farmers?',
+      options: ['Bhogi Pongal', 'Thai Pongal', 'Mattu Pongal', 'Kaanum Pongal'],
+      correctIndex: 2,
+      explanation:
+          'Mattu Pongal celebrates cattle with baths, flower garlands, and sweet Pongal to thank them for their help.',
+    ),
+    QuizQuestion(
+      id: 'q8',
+      question: 'What is winnowing during traditional harvesting?',
+      options: [
+        'Planting seeds in wet soil',
+        'Watering crops with bamboo pipes',
+        'Using the wind to separate heavy grains from light husks',
+        'Ploughing the land with oxen',
+      ],
+      correctIndex: 2,
+      explanation:
+          'When grain is poured in a light breeze, heavy seeds fall straight down while light husks blow away.',
+    ),
   ];
 }
