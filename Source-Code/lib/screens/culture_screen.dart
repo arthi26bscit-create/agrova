@@ -145,6 +145,38 @@ class CultureScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 20),
+          Card(
+            color: colorScheme.primaryContainer.withValues(alpha: 0.45),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(Icons.groups_outlined, color: colorScheme.primary),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'Importance in Village Culture',
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            color: colorScheme.primary,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Traditional farming festivals bring entire villages together to thank nature for rain and fertile soil, celebrate farmers’ hard work, pass folk songs and recipes to younger generations, and share the new harvest with every neighbor.',
+                    style: theme.textTheme.bodyMedium?.copyWith(height: 1.45),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 20),
           Text(
             'Harvest Festivals',
             style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
