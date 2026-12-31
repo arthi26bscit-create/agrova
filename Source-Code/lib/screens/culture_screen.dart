@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/agrova_data.dart';
+import 'pongal_screen.dart';
 
 class CultureScreen extends StatelessWidget {
   const CultureScreen({super.key});
@@ -124,6 +125,18 @@ class CultureScreen extends StatelessWidget {
                       Text(
                         'Farmers rely on Cauvery delta canals, community village tanks (eris), bullock ploughing, and organic compost. During Pongal, families thank the Sun, the earth, and their cattle with overflowing rice pots and rice-flour kolams.',
                         style: theme.textTheme.bodyMedium?.copyWith(height: 1.45),
+                      ),
+                      const SizedBox(height: 12),
+                      FilledButton.tonalIcon(
+                        onPressed: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => const PongalScreen(),
+                            ),
+                          );
+                        },
+                        icon: const Icon(Icons.celebration_outlined, size: 18),
+                        label: const Text('Explore Pongal Festival'),
                       ),
                     ],
                   ),
