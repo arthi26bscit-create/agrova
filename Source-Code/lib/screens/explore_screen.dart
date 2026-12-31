@@ -148,6 +148,111 @@ class _ExploreScreenState extends State<ExploreScreen> {
             ),
           ),
           const SizedBox(height: 16),
+          Text(
+            'Core Traditional Methods',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 10),
+          ...AgrovaData.farmingMethods.map((method) {
+            final title = method['title']!;
+            final icon = title == 'Ploughing'
+                ? Icons.agriculture_outlined
+                : title == 'Sowing'
+                    ? Icons.spa_outlined
+                    : Icons.water_drop_outlined;
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Card(
+                child: ListTile(
+                  leading: CircleAvatar(
+                    backgroundColor: colorScheme.primaryContainer,
+                    child: Icon(icon, color: colorScheme.primary),
+                  ),
+                  title: Text(
+                    title,
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  subtitle: Text(
+                    method['summary']!,
+                    style: theme.textTheme.bodySmall?.copyWith(height: 1.4),
+                  ),
+                ),
+              ),
+            );
+          }),
+          const SizedBox(height: 12),
+          Card(
+            color: colorScheme.primaryContainer.withValues(alpha: 0.45),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(Icons.school_outlined, color: colorScheme.primary),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'Traditional Indian Farming (For Students)',
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: colorScheme.primary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'For hundreds of years, Indian farmers have grown healthy crops by working with nature—using soil care, saved seeds, rainwater, and natural pest control.',
+                    style: theme.textTheme.bodySmall?.copyWith(height: 1.4),
+                  ),
+                  const SizedBox(height: 12),
+                  ...AgrovaData.indianFarmingSteps.map(
+                    (step) => Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: theme.cardTheme.color,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              step['title']!,
+                              style: theme.textTheme.labelLarge?.copyWith(
+                                color: colorScheme.primary,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              step['detail']!,
+                              style: theme.textTheme.bodySmall?.copyWith(height: 1.4),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              step['example']!,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: colorScheme.secondary,
+                                fontStyle: FontStyle.italic,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
           if (items.isEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 48),

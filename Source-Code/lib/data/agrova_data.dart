@@ -212,6 +212,51 @@ class AgrovaData {
     ),
   ];
 
+  static const List<Map<String, String>> farmingMethods = [
+    {
+      'title': 'Ploughing',
+      'summary':
+          'Farmers loosen hard soil with wooden ploughs pulled by oxen. This lets air, water, and roots move deep into the ground.',
+    },
+    {
+      'title': 'Sowing',
+      'summary':
+          'Healthy saved seeds are placed in neat rows by hand or using a simple bamboo funnel seed drill so plants have space to grow.',
+    },
+    {
+      'title': 'Watering',
+      'summary':
+          'Crops receive rainwater stored in village ponds, stepwells, earthen canals, or gravity-fed bamboo drip pipes.',
+    },
+  ];
+
+  static const List<Map<String, String>> indianFarmingSteps = [
+    {
+      'title': '1. Preparing the Soil',
+      'detail':
+          'Farmers loosen the soil using wooden plows pulled by oxen and mix in natural cow-dung manure and dry leaves so crops get healthy food.',
+      'example': 'Example: Mixing fallen leaves into a garden bed turns them into rich black compost.',
+    },
+    {
+      'title': '2. Sowing Local Seeds',
+      'detail':
+          'Families plant seeds saved from last year’s best harvest. Many grow two crops together—called mixed cropping—to protect the soil.',
+      'example': 'Example: Growing beans beside maize lets beans feed the soil while maize gives shade.',
+    },
+    {
+      'title': '3. Saving Rainwater',
+      'detail':
+          'Instead of wasting water, farmers collect monsoon rain in village ponds (tanks), stepwells, and bamboo channels to water dry fields.',
+      'example': 'Example: Just like a bucket catches rainwater from a roof, village ponds store rain for summer.',
+    },
+    {
+      'title': '4. Natural Pest Care & Harvest',
+      'detail':
+          'Farmers spray neem leaf water to keep insects away and harvest ripe crops by hand using sickles, then dry and share grains with neighbors.',
+      'example': 'Example: Putting dried neem leaves inside a rice jar helps keep bugs out without chemicals.',
+    },
+  ];
+
   static const List<QuizQuestion> quizQuestions = [
     QuizQuestion(
       id: 'q1',
