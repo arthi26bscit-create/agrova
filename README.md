@@ -1,10 +1,9 @@
-<<<<<<< HEAD
-# <App Name>
+# Agrova – Farming Traditions
 
-> **Chest No:** `<Chest Number>`  
+> **Chest No:** `230`  
 > **Platform:** Android (Flutter)  
-> **Latest Release:** `v1.0.0` — `apk/<AppName>.apk`  
-> **Status:** `<Completed / Prototype / In Progress>`
+> **Latest Release:** `v1.0.0` — `apk/Agrova-Farming-Traditions-1.0.0.apk`  
+> **Status:** `Completed (Ready for local APK build)`
 
 ---
 
@@ -18,14 +17,14 @@
   5. Whether it runs offline/locally or connects to a backend.
   6. The overall design approach (e.g., accessible Material 3 UI). -->
 
-`<Line 1: Introduce the app and the problem it addresses.>`
-`<Line 2: Explain who the primary users are and how they benefit.>`
-`<Line 3: Describe the core end-to-end workflow.>`
-`<Line 4: Highlight key capabilities such as search, filtering, tracking, or alerts.>`
-`<Line 5: Explain data storage/persistence and offline support.>`
-`<Line 6: Mention the UI/UX design focus (accessibility, clarity, light/dark mode).>`
-`<Line 7: Note privacy, validation, or safety safeguards included.>`
-`<Line 8: Summarize the current scope (e.g., local demo vs. live multi-user backend).>`
+Agrova – Farming Traditions is an educational Android application designed to preserve and share traditional farming wisdom and local agricultural culture that are gradually being forgotten by younger generations.
+It is built primarily for students, families, and curious readers who want to understand how farmers cultivate crops sustainably in harmony with nature.
+Users can explore traditional Indian farming methods end-to-end—from land preparation (ploughing) and seed selection (sowing) to water conservation (irrigation) and safe crop storage (harvesting)—alongside Tamil Nadu culture, the Pongal festival, and harvest celebrations across India.
+The app includes a global search bar, filterable photo gallery, farming facts, an interactive 8-question multiple-choice quiz with a detailed score review, and a trackable activity checklist.
+All data, quiz high scores, bookmarked traditions, and completed checklist items are stored locally using `SharedPreferences`, allowing the entire app to run 100% offline with bundled high-resolution farming images.
+Its clean, natural Material 3 interface uses a high-contrast green (`#2F6B3B`), white (`#FFFFFF`), and brown (`#6D4C32`) palette with full light and dark mode support for easy reading.
+No login, account creation, or external network permissions are required, making it completely safe, private, and student-friendly.
+The current scope is a complete offline educational Android prototype with local content and persistence.
 
 ---
 
@@ -33,9 +32,9 @@
 
 <!-- Summarize the concrete results achieved by this application in 3–5 lines or bullets. -->
 
-- **User Impact:** `<How the app simplifies, speeds up, or improves the target task.>`
-- **Functional Deliverable:** `<Fully working Flutter prototype with X screens, local persistence, and release APK.>`
-- **Quality & Reliability:** `<Verified with flutter analyze, unit/widget tests, and device/emulator testing.>`
+- **User Impact:** Makes traditional farming methods, Tamil Nadu & Indian harvest culture, and sustainable practices easy to learn through simple English, real-style farming photos, facts, and interactive quizzes.
+- **Functional Deliverable:** Fully structured Flutter Android app with 13+ active screens, 5-tab navigation (`Home`, `Traditions`, `Culture`, `Quiz`, `About`), 9 bundled farming images, global search, and offline `SharedPreferences` persistence.
+- **Quality & Reliability:** Statically audited all screens, navigation links, and 9/9 bundled asset paths in `Source-Code/assets/images/`; ready for local `flutter analyze`, `flutter test`, and release APK compilation.
 
 ---
 
@@ -44,10 +43,10 @@
 | Category | Technology / Tool |
 |---|---|
 | **Framework & Language** | Flutter, Dart |
-| **UI & Design** | Material 3 (`ThemeData`, light/dark themes, responsive layout) |
-| **State Management** | `<e.g., Provider / Riverpod / ChangeNotifier>` |
-| **Local Storage / DB** | `<e.g., SQLite (sqflite) / SharedPreferences / Hive>` |
-| **Media & Device APIs** | `<e.g., image_picker, path_provider, notifications, location>` |
+| **UI & Design** | Material 3 (`ThemeData`, green/white/brown light & dark themes, responsive layout) |
+| **State Management** | `StatefulWidget`, `IndexedStack` (preserves tab state) |
+| **Local Storage / DB** | `SharedPreferences` (bookmarks, best quiz score, completed activity checklist) |
+| **Media & Device APIs** | Bundled local image assets (`Source-Code/assets/images/`), `flutter_launcher_icons` |
 | **Testing & Quality** | `flutter_test`, `flutter analyze` |
 | **Version Control** | Git, GitHub (`commit-progression-changelog-builder` workflow) |
 
@@ -55,12 +54,12 @@
 
 ## Key Features
 
-- **<Feature 1 Name>:** `<1–2 line explanation of what it does and why it matters.>`
-- **<Feature 2 Name>:** `<1–2 line explanation.>`
-- **<Feature 3 Name>:** `<1–2 line explanation.>`
-- **<Feature 4 Name>:** `<1–2 line explanation.>`
-- **<Feature 5 Name>:** `<1–2 line explanation.>`
-- **<Feature 6 Name>:** `<1–2 line explanation.>`
+- **Attractive Home Screen & Agrova Logo:** Displays the custom Agrova emblem (crops, leaves, and soil), time-of-day greeting, sunrise rice-terrace hero image, quick navigation buttons, 2×2 category grid (`Crops`, `Tools`, `Irrigation`, `Harvesting`), and featured highlights.
+- **Farming Traditions & Core Methods:** Explains traditional Indian farming for students with simple examples, plus dedicated illustrated pages for **Ploughing**, **Sowing**, **Watering (Irrigation)**, and **Harvesting**.
+- **Tamil Nadu Culture & Pongal Festival:** Highlights traditional crops, village tanks (*eris*), the importance of farming festivals in village culture, a dedicated 4-day **Pongal** guide, and major harvest festivals (Bihu, Onam, Lohri & Makar Sankranti, Nuakhai).
+- **Photo Gallery & Global Search:** Features 8 filterable real-time-style photos across `Farmers`, `Fields`, `Crops`, and `Tools`, alongside a global search screen covering traditions, methods, and festivals.
+- **Interactive Quiz & Score Review:** Includes 8 four-option multiple-choice questions with instant feedback, explanations, a total marks summary, full correct-answer review, retry option, and saved best score.
+- **Farming Facts & Activity Checklist:** Offers 8 short, simple facts about agriculture and farmers, plus a persistent checklist where users can mark completed farming tradition activities.
 
 ---
 
@@ -68,9 +67,9 @@
 
 <!-- Replace or add screenshots saved inside assets/screenshots/ -->
 
-| App Shell | `<Screen 2>` | `<Screen 3>` |
+| App Shell | `Home Screen` | `Farming Gallery` |
 | :---: | :---: | :---: |
-| ![App Shell](assets/screenshots/01-app-shell.png) | `<!-- assets/screenshots/02-...png -->` | `<!-- assets/screenshots/03-...png -->` |
+| ![App Shell](assets/screenshots/01-app-shell.png) | `<!-- assets/screenshots/02-home-screen.png -->` | `<!-- assets/screenshots/03-farming-gallery.png -->` |
 
 ---
 
@@ -93,7 +92,7 @@ To set a custom Android app icon:
 
 - **Version:** `v1.0.0`
 - **Build Command:** `flutter build apk --release`
-- **APK File:** [`apk/`](apk/) → `apk/<AppName>.apk`
+- **APK File:** [`apk/`](apk/) → `apk/Agrova-Farming-Traditions-1.0.0.apk`
 - **Changelog Entry:** See the top section of [CHANGELOG.md](CHANGELOG.md) for the latest release notes and commit progression.
 
 ---
@@ -102,7 +101,7 @@ To set a custom Android app icon:
 
 ```text
 .
-├── Source-Code/        # Flutter application (lib/, android/, web/, test/, pubspec.yaml)
+├── Source-Code/        # Flutter application (lib/, android/, web/, test/, assets/images/, pubspec.yaml)
 ├── apk/                # Compiled release APK build output
 ├── assets/
 │   └── screenshots/    # App screenshots embedded in README & documentation
@@ -140,7 +139,7 @@ flutter run
 cd Source-Code
 flutter build apk --release
 ```
-Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-release.apk` into `apk/<AppName>.apk`.
+Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-release.apk` into `apk/Agrova-Farming-Traditions-1.0.0.apk`.
 
 ---
 
@@ -148,17 +147,18 @@ Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-relea
 
 | Check | Command | Result |
 |---|---|---|
-| Static Analysis | `flutter analyze` | `<PASS / Notes>` |
-| Unit & Widget Tests | `flutter test` | `<PASS / X tests passed>` |
-| Release Build | `flutter build apk --release` | `<PASS / File size>` |
-| Device / Emulator Test | `flutter run` | `<Device model & notes>` |
+| Static Analysis | `flutter analyze` | `Pending local run (flutter not on PATH in sandbox)` |
+| Unit & Widget Tests | `flutter test` | `Pending local run (widget_test.dart updated for all 5 tabs)` |
+| Asset & Link Audit | PowerShell static audit | `PASS — 9/9 image assets and all screen routes verified` |
+| Release Build | `flutter build apk --release` | `Pending local run` |
+| Device / Emulator Test | `flutter run` | `Pending local run` |
 
 ---
 
 ## Limitations & Future Scope
 
-- **Current Limitations:** `<e.g., Local demo data only; no live cloud backend or push notifications yet.>`
-- **Future Enhancements:** `<e.g., Cloud sync, authentication, real-time notifications, analytics.>`
+- **Current Limitations:** Runs strictly offline with curated local content and no live cloud backend or multi-language toggle yet.
+- **Future Enhancements:** Regional language support (including Tamil), audio storytelling for students, interactive crop calendars, and cloud-synced community farming stories.
 
 ---
 
@@ -166,6 +166,3 @@ Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-relea
 
 Every milestone is tracked using a two-commit progression workflow.  
 View the full history in [CHANGELOG.md](CHANGELOG.md).
-=======
-# agrova
->>>>>>> 36bad61e79e9e971b19302c365027f0219753479
