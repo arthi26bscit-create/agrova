@@ -59,9 +59,41 @@ class AboutScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 14),
                   Text(
-                    'Agrova is built to preserve and teach traditional farming wisdom, natural water-harvesting methods, seed-saving knowledge, and vibrant local harvest culture in a simple, modern way.',
+                    'Agrova – Farming Traditions is an educational Android app designed to teach students and curious readers about traditional farming methods, local culture, and sustainable village practices in simple English.',
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodyMedium?.copyWith(height: 1.5),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+          Card(
+            color: colorScheme.primaryContainer.withValues(alpha: 0.45),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(Icons.volunteer_activism_outlined, color: colorScheme.primary),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'Why Preserve Farming Traditions?',
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            color: colorScheme.primary,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Traditional farming protects soil health, saves rainwater, respects nature, and keeps local harvest culture alive. Sharing this wisdom helps future generations grow food wisely and thank our farmers.',
+                    style: theme.textTheme.bodyMedium?.copyWith(height: 1.45),
                   ),
                 ],
               ),
