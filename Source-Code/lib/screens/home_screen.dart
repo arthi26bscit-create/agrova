@@ -4,6 +4,7 @@ import '../data/agrova_data.dart';
 import '../models/tradition.dart';
 import '../widgets/agrova_logo.dart';
 import 'gallery_screen.dart';
+import 'search_screen.dart';
 import 'tradition_detail_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -73,6 +74,20 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ],
                   ),
+                ),
+                IconButton.filledTonal(
+                  tooltip: 'Search Agrova',
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => SearchScreen(
+                          bookmarkedIds: bookmarkedIds,
+                          onToggleBookmark: onToggleBookmark,
+                        ),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.search),
                 ),
               ],
             ),
