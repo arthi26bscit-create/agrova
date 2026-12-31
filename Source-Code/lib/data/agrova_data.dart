@@ -228,6 +228,11 @@ class AgrovaData {
       'summary':
           'Crops receive rainwater stored in village ponds, stepwells, earthen canals, or gravity-fed bamboo drip pipes.',
     },
+    {
+      'title': 'Harvesting',
+      'summary':
+          'Farmers cut ripe crops by hand, separate golden grains, dry them in the sun, and store them safely with neem leaves.',
+    },
   ];
 
   static const List<Map<String, String>> indianFarmingSteps = [

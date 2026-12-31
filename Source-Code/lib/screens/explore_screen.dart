@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/agrova_data.dart';
 import '../models/tradition.dart';
+import 'harvesting_screen.dart';
 import 'irrigation_screen.dart';
 import 'ploughing_screen.dart';
 import 'sowing_screen.dart';
@@ -162,7 +163,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 ? Icons.agriculture_outlined
                 : title == 'Sowing'
                     ? Icons.spa_outlined
-                    : Icons.water_drop_outlined;
+                    : title == 'Watering'
+                        ? Icons.water_drop_outlined
+                        : Icons.grass_outlined;
             return Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Card(
@@ -183,13 +186,21 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                 ),
                               );
                             }
-                          : () {
-                              Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                  builder: (_) => const IrrigationScreen(),
-                                ),
-                              );
-                            },
+                          : title == 'Watering'
+                              ? () {
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                      builder: (_) => const IrrigationScreen(),
+                                    ),
+                                  );
+                                }
+                              : () {
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                      builder: (_) => const HarvestingScreen(),
+                                    ),
+                                  );
+                                },
                   leading: CircleAvatar(
                     backgroundColor: colorScheme.primaryContainer,
                     child: Icon(icon, color: colorScheme.primary),
