@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/agrova_data.dart';
 import '../models/tradition.dart';
+import '../widgets/agrova_logo.dart';
 import 'tradition_detail_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -46,9 +47,11 @@ class HomeScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
           children: [
-            // Welcome header
+            // Welcome header with Agrova logo
             Row(
               children: [
+                const AgrovaLogo(size: 52),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -69,11 +72,6 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                ),
-                CircleAvatar(
-                  radius: 22,
-                  backgroundColor: colorScheme.primaryContainer,
-                  child: Icon(Icons.eco, color: colorScheme.primary),
                 ),
               ],
             ),
