@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/agrova_data.dart';
 import '../widgets/agrova_logo.dart';
+import 'checklist_screen.dart';
 import 'facts_screen.dart';
 import 'tradition_detail_screen.dart';
 
@@ -106,6 +107,16 @@ class AboutScreen extends StatelessWidget {
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(builder: (_) => const FactsScreen()),
+                  ),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: Icon(Icons.checklist_outlined, color: colorScheme.primary),
+                  title: const Text('Activity Checklist'),
+                  subtitle: const Text('Track simple farming tradition activities'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(builder: (_) => const ChecklistScreen()),
                   ),
                 ),
               ],
