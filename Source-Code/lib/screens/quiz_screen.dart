@@ -21,12 +21,14 @@ class _QuizScreenState extends State<QuizScreen> {
   int _score = 0;
   int? _selectedOption;
   bool _finished = false;
+  final Map<int, int> _selectedAnswers = {};
 
   void _selectOption(int index) {
     if (_selectedOption != null) return;
     final question = AgrovaData.quizQuestions[_currentIndex];
     setState(() {
       _selectedOption = index;
+      _selectedAnswers[_currentIndex] = index;
       if (index == question.correctIndex) {
         _score++;
       }
@@ -51,6 +53,7 @@ class _QuizScreenState extends State<QuizScreen> {
       _score = 0;
       _selectedOption = null;
       _finished = false;
+      _selectedAnswers.clear();
     });
   }
 
@@ -76,53 +79,120 @@ class _QuizScreenState extends State<QuizScreen> {
         ],
       ),
       body: _finished
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Card(
+          ? ListView(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
+              children: [
+                Card(
+                  color: colorScheme.primaryContainer.withValues(alpha: 0.45),
                   child: Padding(
-                    padding: const EdgeInsets.all(28),
+                    padding: const EdgeInsets.all(24),
                     child: Column(
-                      mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(
-                          _score >= 4 ? Icons.workspace_premium : Icons.eco,
-                          size: 64,
+                          _score >= (total * 0.7).ceil()
+                              ? Icons.workspace_premium
+                              : Icons.eco,
+                          size: 58,
                           color: colorScheme.primary,
                         ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 12),
                         Text(
-                          'Quiz Complete!',
+                          'Quiz Score',
                           style: theme.textTheme.headlineSmall?.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        const SizedBox(height: 8),
+                        const SizedBox(height: 6),
                         Text(
-                          'You scored $_score out of $total',
-                          style: theme.textTheme.titleMedium,
+                          'Total Marks: $_score / $total (${((_score / total) * 100).round()}%)',
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            color: colorScheme.primary,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
-                        const SizedBox(height: 8),
+                        const SizedBox(height: 6),
                         Text(
-                          _score >= 4
-                              ? 'Wonderful knowledge of traditional farming and local culture!'
-                              : 'Keep exploring the traditions and try again to beat your best score.',
+                          _score >= (total * 0.7).ceil()
+                              ? 'Great job! You know traditional farming and culture well.'
+                              : 'Good try! Review the correct answers below and try again.',
                           textAlign: TextAlign.center,
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: colorScheme.onSurfaceVariant,
                           ),
                         ),
-                        const SizedBox(height: 24),
+                        const SizedBox(height: 18),
                         FilledButton.icon(
                           onPressed: _restart,
                           icon: const Icon(Icons.refresh),
-                          label: const Text('Play Again'),
+                          label: const Text('Try Again'),
                         ),
                       ],
                     ),
                   ),
                 ),
-              ),
+                const SizedBox(height: 20),
+                Text(
+                  'Correct Answers Review',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                ...AgrovaData.quizQuestions.asMap().entries.map((entry) {
+                  final i = entry.key;
+                  final q = entry.value;
+                  final picked = _selectedAnswers[i];
+                  final gotIt = picked == q.correctIndex;
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(14),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Icon(
+                                  gotIt ? Icons.check_circle : Icons.cancel,
+                                  color: gotIt
+                                      ? const Color(0xFF2E7D32)
+                                      : colorScheme.error,
+                                  size: 20,
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
+                                    '${i + 1}. ${q.question}',
+                                    style: theme.textTheme.titleSmall?.copyWith(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              'Correct Answer: ${q.options[q.correctIndex]}',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: const Color(0xFF2E7D32),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                }),
+                const SizedBox(height: 8),
+                FilledButton.icon(
+                  onPressed: _restart,
+                  icon: const Icon(Icons.refresh),
+                  label: const Text('Try Quiz Again'),
+                ),
+              ],
             )
           : Builder(
               builder: (context) {
