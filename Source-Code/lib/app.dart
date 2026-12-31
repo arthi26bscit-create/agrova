@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'screens/about_screen.dart';
 import 'screens/culture_screen.dart';
 import 'screens/explore_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/quiz_screen.dart';
-import 'screens/saved_screen.dart';
 import 'services/bookmarks_service.dart';
 import 'theme/app_theme.dart';
 
@@ -71,9 +71,10 @@ class _AgrovaAppState extends State<AgrovaApp> {
         bestScore: _bestScore,
         onScoreRecorded: _recordScore,
       ),
-      SavedScreen(
+      AboutScreen(
         bookmarkedIds: _bookmarkedIds,
         onToggleBookmark: _toggleBookmark,
+        onNavigateTab: (index) => setState(() => _selectedIndex = index),
       ),
     ];
 
@@ -95,9 +96,9 @@ class _AgrovaAppState extends State<AgrovaApp> {
               label: 'Home',
             ),
             NavigationDestination(
-              icon: Icon(Icons.explore_outlined),
-              selectedIcon: Icon(Icons.explore),
-              label: 'Explore',
+              icon: Icon(Icons.grass_outlined),
+              selectedIcon: Icon(Icons.grass),
+              label: 'Traditions',
             ),
             NavigationDestination(
               icon: Icon(Icons.celebration_outlined),
@@ -110,9 +111,9 @@ class _AgrovaAppState extends State<AgrovaApp> {
               label: 'Quiz',
             ),
             NavigationDestination(
-              icon: Icon(Icons.bookmark_outline),
-              selectedIcon: Icon(Icons.bookmark),
-              label: 'Saved',
+              icon: Icon(Icons.info_outline),
+              selectedIcon: Icon(Icons.info),
+              label: 'About',
             ),
           ],
         ),

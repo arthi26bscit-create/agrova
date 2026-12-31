@@ -165,9 +165,9 @@ class HomeScreen extends StatelessWidget {
               children: [
                 Expanded(
                   child: _QuickNavCard(
-                    icon: Icons.water_drop_outlined,
-                    label: 'Practices',
-                    color: const Color(0xFF2D6A7C),
+                    icon: Icons.grass_outlined,
+                    label: 'Traditions',
+                    color: const Color(0xFF2F6B3B),
                     onTap: () => onNavigateTab(1),
                   ),
                 ),
@@ -192,9 +192,9 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: _QuickNavCard(
-                    icon: Icons.bookmark_outline,
-                    label: 'Saved',
-                    color: const Color(0xFF8C6239),
+                    icon: Icons.info_outline,
+                    label: 'About',
+                    color: const Color(0xFF6D4C32),
                     onTap: () => onNavigateTab(4),
                   ),
                 ),
