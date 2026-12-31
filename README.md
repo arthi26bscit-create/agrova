@@ -88,14 +88,6 @@ The current scope is a complete offline educational Android prototype with local
 
 ---
 
-## Screenshots
-
-<!-- Replace or add screenshots saved inside assets/screenshots/ -->
-
-| App Shell | `Home Screen` | `Farming Gallery` |
-| :---: | :---: | :---: |
-| ![App Shell](assets/screenshots/01-app-shell.png) | `<!-- assets/screenshots/02-home-screen.png -->` | `<!-- assets/screenshots/03-farming-gallery.png -->` |
-
 ---
 
 ## App Icon (Optional)
