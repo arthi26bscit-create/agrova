@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/agrova_data.dart';
 import '../widgets/agrova_logo.dart';
+import 'facts_screen.dart';
 import 'tradition_detail_screen.dart';
 
 class AboutScreen extends StatelessWidget {
@@ -96,6 +97,16 @@ class AboutScreen extends StatelessWidget {
                   subtitle: const Text('Test your knowledge with instant explanations'),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => onNavigateTab(3),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: Icon(Icons.lightbulb_outline, color: colorScheme.secondary),
+                  title: const Text('Farming Facts'),
+                  subtitle: const Text('Short, fun facts about agriculture and farmers'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(builder: (_) => const FactsScreen()),
+                  ),
                 ),
               ],
             ),
