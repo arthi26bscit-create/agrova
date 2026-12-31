@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/agrova_data.dart';
 import '../models/tradition.dart';
 import 'ploughing_screen.dart';
+import 'sowing_screen.dart';
 import 'tradition_detail_screen.dart';
 
 class ExploreScreen extends StatefulWidget {
@@ -173,7 +174,15 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             ),
                           );
                         }
-                      : null,
+                      : title == 'Sowing'
+                          ? () {
+                              Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => const SowingScreen(),
+                                ),
+                              );
+                            }
+                          : null,
                   leading: CircleAvatar(
                     backgroundColor: colorScheme.primaryContainer,
                     child: Icon(icon, color: colorScheme.primary),
@@ -186,7 +195,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     method['summary']!,
                     style: theme.textTheme.bodySmall?.copyWith(height: 1.4),
                   ),
-                  trailing: title == 'Ploughing' ? const Icon(Icons.chevron_right) : null,
+                  trailing: (title == 'Ploughing' || title == 'Sowing')
+                      ? const Icon(Icons.chevron_right)
+                      : null,
                 ),
               ),
             );
