@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/agrova_data.dart';
 import '../models/tradition.dart';
+import 'ploughing_screen.dart';
 import 'tradition_detail_screen.dart';
 
 class ExploreScreen extends StatefulWidget {
@@ -164,6 +165,15 @@ class _ExploreScreenState extends State<ExploreScreen> {
               padding: const EdgeInsets.only(bottom: 10),
               child: Card(
                 child: ListTile(
+                  onTap: title == 'Ploughing'
+                      ? () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => const PloughingScreen(),
+                            ),
+                          );
+                        }
+                      : null,
                   leading: CircleAvatar(
                     backgroundColor: colorScheme.primaryContainer,
                     child: Icon(icon, color: colorScheme.primary),
@@ -176,6 +186,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     method['summary']!,
                     style: theme.textTheme.bodySmall?.copyWith(height: 1.4),
                   ),
+                  trailing: title == 'Ploughing' ? const Icon(Icons.chevron_right) : null,
                 ),
               ),
             );
