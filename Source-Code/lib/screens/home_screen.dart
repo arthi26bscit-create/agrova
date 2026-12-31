@@ -4,7 +4,10 @@ import '../data/agrova_data.dart';
 import '../models/tradition.dart';
 import '../widgets/agrova_logo.dart';
 import 'gallery_screen.dart';
+import 'harvesting_screen.dart';
+import 'irrigation_screen.dart';
 import 'search_screen.dart';
+import 'sowing_screen.dart';
 import 'tradition_detail_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -218,6 +221,69 @@ class HomeScreen extends StatelessWidget {
             ),
             const SizedBox(height: 24),
 
+            // Browse by Category (Crops, Tools, Irrigation, Harvesting)
+            Text(
+              'Browse by Category',
+              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: _CategoryTile(
+                    icon: Icons.spa_outlined,
+                    title: 'Crops',
+                    subtitle: 'Seeds & planting',
+                    color: const Color(0xFF2F6B3B),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(builder: (_) => const SowingScreen()),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _CategoryTile(
+                    icon: Icons.handyman_outlined,
+                    title: 'Tools',
+                    subtitle: 'Traditional gear',
+                    color: const Color(0xFF6D4C32),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(builder: (_) => const GalleryScreen()),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: _CategoryTile(
+                    icon: Icons.water_drop_outlined,
+                    title: 'Irrigation',
+                    subtitle: 'Wells & canals',
+                    color: const Color(0xFF2F6B3B),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(builder: (_) => const IrrigationScreen()),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _CategoryTile(
+                    icon: Icons.grass_outlined,
+                    title: 'Harvesting',
+                    subtitle: 'Collect & store',
+                    color: const Color(0xFF6D4C32),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(builder: (_) => const HarvestingScreen()),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 24),
+
             // Visual story cards (real farming images)
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -303,6 +369,63 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _CategoryTile extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final Color color;
+  final VoidCallback onTap;
+
+  const _CategoryTile({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.color,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            children: [
+              CircleAvatar(
+                radius: 20,
+                backgroundColor: color.withValues(alpha: 0.14),
+                child: Icon(icon, color: color, size: 20),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
+                    ),
+                    Text(
+                      subtitle,
+                      style: theme.textTheme.bodySmall?.copyWith(fontSize: 11),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
