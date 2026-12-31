@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'screens/culture_screen.dart';
 import 'screens/explore_screen.dart';
+import 'screens/home_screen.dart';
 import 'screens/quiz_screen.dart';
 import 'screens/saved_screen.dart';
 import 'services/bookmarks_service.dart';
@@ -55,10 +56,15 @@ class _AgrovaAppState extends State<AgrovaApp> {
   @override
   Widget build(BuildContext context) {
     final screens = <Widget>[
+      HomeScreen(
+        bookmarkedIds: _bookmarkedIds,
+        onToggleBookmark: _toggleBookmark,
+        onNavigateTab: (index) => setState(() => _selectedIndex = index),
+      ),
       ExploreScreen(
         bookmarkedIds: _bookmarkedIds,
         onToggleBookmark: _toggleBookmark,
-        onOpenQuiz: () => setState(() => _selectedIndex = 2),
+        onOpenQuiz: () => setState(() => _selectedIndex = 3),
       ),
       const CultureScreen(),
       QuizScreen(
@@ -83,6 +89,11 @@ class _AgrovaAppState extends State<AgrovaApp> {
           selectedIndex: _selectedIndex,
           onDestinationSelected: (index) => setState(() => _selectedIndex = index),
           destinations: const [
+            NavigationDestination(
+              icon: Icon(Icons.home_outlined),
+              selectedIcon: Icon(Icons.home),
+              label: 'Home',
+            ),
             NavigationDestination(
               icon: Icon(Icons.explore_outlined),
               selectedIcon: Icon(Icons.explore),
