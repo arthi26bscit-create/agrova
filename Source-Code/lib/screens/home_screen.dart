@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/agrova_data.dart';
 import '../models/tradition.dart';
 import '../widgets/agrova_logo.dart';
+import 'gallery_screen.dart';
 import 'tradition_detail_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -211,8 +212,12 @@ class HomeScreen extends StatelessWidget {
                   style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
                 ),
                 TextButton(
-                  onPressed: () => onNavigateTab(1),
-                  child: const Text('See all'),
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(builder: (_) => const GalleryScreen()),
+                    );
+                  },
+                  child: const Text('Photo gallery'),
                 ),
               ],
             ),
