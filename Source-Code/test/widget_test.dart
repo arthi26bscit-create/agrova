@@ -1,13 +1,15 @@
+import 'package:agrova_farming_traditions/app.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:rainwater_calculator/app.dart';
-
 void main() {
-  testWidgets('App shell renders navigation', (tester) async {
-    await tester.pumpWidget(const RainWaterApp());
-    expect(find.text('RainWater'), findsOneWidget);
-    expect(find.text('Calculate'), findsOneWidget);
-    expect(find.text('History'), findsOneWidget);
-    expect(find.text('Guide'), findsOneWidget);
+  testWidgets('Agrova app renders Explore tab and bottom navigation', (tester) async {
+    await tester.pumpWidget(const AgrovaApp());
+    await tester.pumpAndSettle();
+
+    expect(find.text('Agrova'), findsOneWidget);
+    expect(find.text('Explore'), findsOneWidget);
+    expect(find.text('Culture'), findsOneWidget);
+    expect(find.text('Quiz'), findsOneWidget);
+    expect(find.text('Saved'), findsOneWidget);
   });
 }
