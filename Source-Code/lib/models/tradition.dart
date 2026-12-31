@@ -11,6 +11,7 @@ class TraditionItem {
   final String culturalSignificance;
   final IconData icon;
   final Color accentColor;
+  final String imagePath;
 
   const TraditionItem({
     required this.id,
@@ -23,6 +24,7 @@ class TraditionItem {
     required this.culturalSignificance,
     required this.icon,
     required this.accentColor,
+    required this.imagePath,
   });
 }
 

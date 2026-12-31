@@ -30,6 +30,7 @@ class AgrovaData {
           'Maintained cooperatively by village elders and families, Zabo reflects a shared ethic of stewarding water for the entire hillside community.',
       icon: Icons.water_drop_outlined,
       accentColor: Color(0xFF2D6A7C),
+      imagePath: 'assets/images/hero_terraces.jpg',
     ),
     TraditionItem(
       id: 'apatani',
@@ -49,6 +50,7 @@ class AgrovaData {
           'Passed down across generations, the Apatani valley landscape is celebrated as a living example of harmonious, zero-machine ecology.',
       icon: Icons.grass_outlined,
       accentColor: Color(0xFF3E7B4F),
+      imagePath: 'assets/images/hero_terraces.jpg',
     ),
     TraditionItem(
       id: 'bamboo_drip',
@@ -68,6 +70,7 @@ class AgrovaData {
           'Built with local materials and zero electricity, bamboo drip systems showcase indigenous engineering tailored to steep mountain terrain.',
       icon: Icons.park_outlined,
       accentColor: Color(0xFF6A8738),
+      imagePath: 'assets/images/bamboo_irrigation.jpg',
     ),
     TraditionItem(
       id: 'terrace',
@@ -87,6 +90,7 @@ class AgrovaData {
           'Terrace construction and annual wall repair are community events accompanied by folk songs, shared meals, and seasonal blessings.',
       icon: Icons.landscape_outlined,
       accentColor: Color(0xFFB5693A),
+      imagePath: 'assets/images/hero_terraces.jpg',
     ),
     TraditionItem(
       id: 'natural_soil',
@@ -106,6 +110,7 @@ class AgrovaData {
           'Many farming calendars begin with rituals honoring the earth as a living parent, linking soil health directly to family wellbeing.',
       icon: Icons.eco_outlined,
       accentColor: Color(0xFF5D7A41),
+      imagePath: 'assets/images/harvest_festival.jpg',
     ),
     TraditionItem(
       id: 'seed_saving',
@@ -125,6 +130,7 @@ class AgrovaData {
           'Seed exchanges are led largely by women farmers, preserving biodiversity, culinary heritage, and independence from single-variety crops.',
       icon: Icons.spa_outlined,
       accentColor: Color(0xFF8C6239),
+      imagePath: 'assets/images/harvest_festival.jpg',
     ),
   ];
 

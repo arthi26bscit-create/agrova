@@ -171,65 +171,91 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   clipBehavior: Clip.antiAlias,
                   child: InkWell(
                     onTap: () => _openDetail(context, item),
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            width: 52,
-                            height: 52,
-                            decoration: BoxDecoration(
-                              color: item.accentColor.withValues(alpha: 0.14),
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                            child: Icon(item.icon, color: item.accentColor, size: 28),
-                          ),
-                          const SizedBox(width: 14),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: [
-                                    Expanded(
-                                      child: Text(
-                                        item.title,
-                                        style: theme.textTheme.titleMedium?.copyWith(
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                    ),
-                                    IconButton(
-                                      visualDensity: VisualDensity.compact,
-                                      onPressed: () => widget.onToggleBookmark(item.id),
-                                      icon: Icon(
-                                        isSaved ? Icons.bookmark : Icons.bookmark_border,
-                                        color: isSaved ? colorScheme.primary : colorScheme.outline,
-                                        size: 20,
-                                      ),
-                                    ),
-                                  ],
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Stack(
+                          children: [
+                            SizedBox(
+                              height: 150,
+                              width: double.infinity,
+                              child: Image.asset(
+                                item.imagePath,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, __, ___) => Container(
+                                  color: item.accentColor.withValues(alpha: 0.16),
+                                  child: Center(
+                                    child: Icon(item.icon, color: item.accentColor, size: 42),
+                                  ),
                                 ),
-                                Text(
-                                  '${item.region} • ${item.season}',
-                                  style: theme.textTheme.labelMedium?.copyWith(
-                                    color: item.accentColor,
+                              ),
+                            ),
+                            Positioned(
+                              top: 10,
+                              left: 10,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                decoration: BoxDecoration(
+                                  color: Colors.black.withValues(alpha: 0.58),
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                child: Text(
+                                  item.category,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 11,
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
-                                const SizedBox(height: 6),
-                                Text(
-                                  item.summary,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: theme.textTheme.bodyMedium?.copyWith(height: 1.4),
-                                ),
-                              ],
+                              ),
                             ),
+                            Positioned(
+                              top: 6,
+                              right: 6,
+                              child: CircleAvatar(
+                                radius: 18,
+                                backgroundColor: Colors.white.withValues(alpha: 0.9),
+                                child: IconButton(
+                                  padding: EdgeInsets.zero,
+                                  onPressed: () => widget.onToggleBookmark(item.id),
+                                  icon: Icon(
+                                    isSaved ? Icons.bookmark : Icons.bookmark_border,
+                                    color: isSaved ? colorScheme.primary : colorScheme.secondary,
+                                    size: 18,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(14),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                item.title,
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                '${item.region} • ${item.season}',
+                                style: theme.textTheme.labelMedium?.copyWith(
+                                  color: colorScheme.secondary,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                item.summary,
+                                style: theme.textTheme.bodyMedium?.copyWith(height: 1.4),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
